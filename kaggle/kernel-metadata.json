@@ -1,0 +1,17 @@
+{
+  "id": "mohamed061/lora-zellige-entrainement",
+  "title": "lora zellige entrainement",
+  "code_file": "run_kernel.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "dataset_sources": [
+    "mohamed061/lora-zellige-code"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}

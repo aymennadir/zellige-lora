@@ -1,0 +1,14 @@
+# Grille d'expériences demandée : « comparer plusieurs rangs LoRA et nombres d'étapes »
+# Lancement : python src/sweep.py --config configs/base.yaml --sweep configs/sweep_rank_steps.yaml
+grid:
+  train.rank: [4, 8, 16, 32]
+  train.max_steps: [500, 1000, 2000]
+# alpha suit le rang (alpha = rank) pour garder une échelle d'adaptation comparable
+tied:
+  train.lora_alpha: "train.rank"
+# Sous-ensemble conseillé si le temps GPU est limité (4 runs au lieu de 12)
+minimal:
+  - { train.rank: 4,  train.max_steps: 1000 }
+  - { train.rank: 8,  train.max_steps: 1000 }
+  - { train.rank: 16, train.max_steps: 1000 }
+  - { train.rank: 8,  train.max_steps: 2000 }

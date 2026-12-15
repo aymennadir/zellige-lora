@@ -1,0 +1,10 @@
+# Colab / Kaggle : torch, torchvision et matplotlib sont déjà installés et liés au
+# pilote CUDA de la machine. Les réinstaller casse l'environnement ou le ralentit.
+diffusers==0.31.0
+transformers==4.46.3
+peft==0.13.2
+accelerate==1.1.1
+safetensors>=0.4.5
+imagehash>=4.3.1
+open-clip-torch>=2.26.1
+gradio>=4.44.0

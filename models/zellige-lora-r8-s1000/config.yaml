@@ -1,0 +1,56 @@
+project:
+  name: lora-zellige
+  concept_token: zlg style
+  domain: zellige et portes traditionnelles marocaines
+  caption_domain: moroccan zellige tilework
+  seed: 1234
+model:
+  base: stable-diffusion-v1-5/stable-diffusion-v1-5
+  resolution: 512
+  revision: null
+data:
+  raw_dir: data/raw
+  processed_dir: data/processed
+  metadata: data/processed/metadata.jsonl
+  holdout_metadata: data/processed/holdout.jsonl
+  n_holdout: 8
+  dedup_hamming_threshold: 6
+  center_crop: true
+  random_flip: true
+train:
+  rank: 8
+  lora_alpha: 8
+  lora_dropout: 0.0
+  target_modules:
+  - to_q
+  - to_k
+  - to_v
+  - to_out.0
+  train_text_encoder: false
+  max_steps: 1000
+  batch_size: 1
+  gradient_accumulation_steps: 4
+  learning_rate: 0.0001
+  lr_scheduler: constant_with_warmup
+  lr_warmup_steps: 50
+  max_grad_norm: 1.0
+  mixed_precision: fp16
+  gradient_checkpointing: true
+  snr_gamma: null
+  checkpoint_every: 250
+  output_dir: runs
+generate:
+  prompts_file: configs/prompts_eval.txt
+  lora_scale: 0.8
+  guidance_scale: 7.5
+  num_inference_steps: 30
+  images_per_prompt: 4
+  seeds:
+  - 10
+  - 11
+  - 12
+  - 13
+eval:
+  clip_model: ViT-B-32
+  clip_pretrained: laion2b_s34b_b79k
+  results_dir: results

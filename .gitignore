@@ -1,0 +1,52 @@
+# Données et poids lourds : jamais dans Git (consigne du cahier des charges)
+data/raw/*
+data/raw_rejected/
+data/processed/*
+data/*.zip
+outputs/
+runs/
+*.safetensors
+# Exception : l'adaptateur retenu (6 Mo) est le livrable du projet et doit pouvoir
+# être utilisé depuis un simple clone. Les autres runs restent hors de Git.
+!models/zellige-lora-r8-s1000/*.safetensors
+*.ckpt
+*.pt
+*.bin
+
+# Résultats volumineux
+results/**/*.png
+results/**/*.jpg
+results/**/*.mp4
+!results/.gitkeep
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+.DS_Store
+
+# Identifiants — ne doivent jamais être versionnés
+kaggle.json
+.kaggle/
+*.token
+
+# Archive envoyée à Kaggle (reconstruite par src/kaggle_run.py push-code)
+kaggle/code_dataset/projet.zip
+
+# Sorties rapatriées de Kaggle : contiennent une copie du code et des images
+results/kaggle/
+
+# Journaux rapatriés
+*.log
+logs-kaggle.txt
+
+# Sujet fourni par l'école : non redistribué
+Projet_etudiant_IA_generative_visuelle.pdf
+
+# Exception : la trace des licences DOIT être versionnée (la règle data/raw/*
+# laisse Git descendre dans le dossier, contrairement à data/raw/)
+!data/raw/credits.csv
+# Les légendes sont un travail manuel, pas une donnée dérivée : elles se versionnent.
+!data/processed/captions.csv

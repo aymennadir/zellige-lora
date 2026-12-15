@@ -1,0 +1,270 @@
+[
+  {
+    "run": "lora-zellige_r4_s1000_lr0.0001",
+    "cost": {
+      "rank": 4,
+      "max_steps": 1000,
+      "trainable_params": 797184,
+      "total_minutes": 38.07,
+      "seconds_per_step": 2.284,
+      "peak_vram_gb": 4.151,
+      "final_loss": 0.11285,
+      "n_images": 31
+    },
+    "by_scale": {
+      "0.00": {
+        "n_images": 32,
+        "clip_score": 0.3292,
+        "clip_score_token_prompts": 0.3304,
+        "clip_score_control_prompts": 0.3256,
+        "style_similarity": 0.517,
+        "style_similarity_control": 0.607,
+        "nn_train_sim_mean": 0.6159,
+        "nn_train_sim_max": 0.8724,
+        "nn_holdout_sim_mean": 0.5592,
+        "diversity": 0.2659,
+        "n_quasi_copies": 0
+      },
+      "0.50": {
+        "n_images": 32,
+        "clip_score": 0.3271,
+        "clip_score_token_prompts": 0.3304,
+        "clip_score_control_prompts": 0.3171,
+        "style_similarity": 0.5368,
+        "style_similarity_control": 0.6117,
+        "nn_train_sim_mean": 0.6353,
+        "nn_train_sim_max": 0.8093,
+        "nn_holdout_sim_mean": 0.5705,
+        "diversity": 0.2243,
+        "n_quasi_copies": 0
+      },
+      "0.80": {
+        "n_images": 32,
+        "clip_score": 0.3189,
+        "clip_score_token_prompts": 0.3225,
+        "clip_score_control_prompts": 0.308,
+        "style_similarity": 0.5583,
+        "style_similarity_control": 0.6007,
+        "nn_train_sim_mean": 0.6462,
+        "nn_train_sim_max": 0.8464,
+        "nn_holdout_sim_mean": 0.5771,
+        "diversity": 0.2219,
+        "n_quasi_copies": 0
+      },
+      "1.10": {
+        "n_images": 32,
+        "clip_score": 0.3115,
+        "clip_score_token_prompts": 0.317,
+        "clip_score_control_prompts": 0.2948,
+        "style_similarity": 0.5774,
+        "style_similarity_control": 0.6213,
+        "nn_train_sim_mean": 0.6571,
+        "nn_train_sim_max": 0.8392,
+        "nn_holdout_sim_mean": 0.5874,
+        "diversity": 0.1991,
+        "n_quasi_copies": 0
+      }
+    }
+  },
+  {
+    "run": "lora-zellige_r8_s1000_lr0.0001",
+    "cost": {
+      "rank": 8,
+      "max_steps": 1000,
+      "trainable_params": 1594368,
+      "total_minutes": 38.08,
+      "seconds_per_step": 2.285,
+      "peak_vram_gb": 4.163,
+      "final_loss": 0.11315,
+      "n_images": 31
+    },
+    "by_scale": {
+      "0.00": {
+        "n_images": 32,
+        "clip_score": 0.3292,
+        "clip_score_token_prompts": 0.3304,
+        "clip_score_control_prompts": 0.3256,
+        "style_similarity": 0.517,
+        "style_similarity_control": 0.607,
+        "nn_train_sim_mean": 0.6159,
+        "nn_train_sim_max": 0.8724,
+        "nn_holdout_sim_mean": 0.5592,
+        "diversity": 0.2659,
+        "n_quasi_copies": 0
+      },
+      "0.50": {
+        "n_images": 32,
+        "clip_score": 0.3267,
+        "clip_score_token_prompts": 0.3307,
+        "clip_score_control_prompts": 0.3144,
+        "style_similarity": 0.5612,
+        "style_similarity_control": 0.6536,
+        "nn_train_sim_mean": 0.6555,
+        "nn_train_sim_max": 0.8458,
+        "nn_holdout_sim_mean": 0.5959,
+        "diversity": 0.2306,
+        "n_quasi_copies": 0
+      },
+      "0.80": {
+        "n_images": 32,
+        "clip_score": 0.3237,
+        "clip_score_token_prompts": 0.3275,
+        "clip_score_control_prompts": 0.3121,
+        "style_similarity": 0.5893,
+        "style_similarity_control": 0.6684,
+        "nn_train_sim_mean": 0.6779,
+        "nn_train_sim_max": 0.8588,
+        "nn_holdout_sim_mean": 0.6196,
+        "diversity": 0.2392,
+        "n_quasi_copies": 0
+      },
+      "1.10": {
+        "n_images": 32,
+        "clip_score": 0.3142,
+        "clip_score_token_prompts": 0.318,
+        "clip_score_control_prompts": 0.3029,
+        "style_similarity": 0.6158,
+        "style_similarity_control": 0.7056,
+        "nn_train_sim_mean": 0.7031,
+        "nn_train_sim_max": 0.8718,
+        "nn_holdout_sim_mean": 0.6555,
+        "diversity": 0.2391,
+        "n_quasi_copies": 0
+      }
+    }
+  },
+  {
+    "run": "lora-zellige_r16_s1000_lr0.0001",
+    "cost": {
+      "rank": 16,
+      "max_steps": 1000,
+      "trainable_params": 3188736,
+      "total_minutes": 38.18,
+      "seconds_per_step": 2.291,
+      "peak_vram_gb": 4.187,
+      "final_loss": 0.11209,
+      "n_images": 31
+    },
+    "by_scale": {
+      "0.00": {
+        "n_images": 32,
+        "clip_score": 0.3292,
+        "clip_score_token_prompts": 0.3304,
+        "clip_score_control_prompts": 0.3256,
+        "style_similarity": 0.517,
+        "style_similarity_control": 0.607,
+        "nn_train_sim_mean": 0.6159,
+        "nn_train_sim_max": 0.8724,
+        "nn_holdout_sim_mean": 0.5592,
+        "diversity": 0.2659,
+        "n_quasi_copies": 0
+      },
+      "0.50": {
+        "n_images": 32,
+        "clip_score": 0.3282,
+        "clip_score_token_prompts": 0.3335,
+        "clip_score_control_prompts": 0.3124,
+        "style_similarity": 0.5619,
+        "style_similarity_control": 0.6231,
+        "nn_train_sim_mean": 0.6552,
+        "nn_train_sim_max": 0.8846,
+        "nn_holdout_sim_mean": 0.5879,
+        "diversity": 0.2058,
+        "n_quasi_copies": 0
+      },
+      "0.80": {
+        "n_images": 32,
+        "clip_score": 0.3329,
+        "clip_score_token_prompts": 0.3362,
+        "clip_score_control_prompts": 0.3232,
+        "style_similarity": 0.5891,
+        "style_similarity_control": 0.6445,
+        "nn_train_sim_mean": 0.6731,
+        "nn_train_sim_max": 0.8809,
+        "nn_holdout_sim_mean": 0.6167,
+        "diversity": 0.2127,
+        "n_quasi_copies": 0
+      },
+      "1.10": {
+        "n_images": 32,
+        "clip_score": 0.3167,
+        "clip_score_token_prompts": 0.3172,
+        "clip_score_control_prompts": 0.3151,
+        "style_similarity": 0.6245,
+        "style_similarity_control": 0.7221,
+        "nn_train_sim_mean": 0.7146,
+        "nn_train_sim_max": 0.8996,
+        "nn_holdout_sim_mean": 0.6583,
+        "diversity": 0.224,
+        "n_quasi_copies": 0
+      }
+    }
+  },
+  {
+    "run": "lora-zellige_r8_s2000_lr0.0001",
+    "cost": {
+      "rank": 8,
+      "max_steps": 2000,
+      "trainable_params": 1594368,
+      "total_minutes": 75.61,
+      "seconds_per_step": 2.268,
+      "peak_vram_gb": 4.163,
+      "final_loss": 0.12978,
+      "n_images": 31
+    },
+    "by_scale": {
+      "0.00": {
+        "n_images": 32,
+        "clip_score": 0.3292,
+        "clip_score_token_prompts": 0.3304,
+        "clip_score_control_prompts": 0.3256,
+        "style_similarity": 0.517,
+        "style_similarity_control": 0.607,
+        "nn_train_sim_mean": 0.6159,
+        "nn_train_sim_max": 0.8724,
+        "nn_holdout_sim_mean": 0.5592,
+        "diversity": 0.2659,
+        "n_quasi_copies": 0
+      },
+      "0.50": {
+        "n_images": 32,
+        "clip_score": 0.3307,
+        "clip_score_token_prompts": 0.3336,
+        "clip_score_control_prompts": 0.3221,
+        "style_similarity": 0.5615,
+        "style_similarity_control": 0.6342,
+        "nn_train_sim_mean": 0.6518,
+        "nn_train_sim_max": 0.856,
+        "nn_holdout_sim_mean": 0.5877,
+        "diversity": 0.2062,
+        "n_quasi_copies": 0
+      },
+      "0.80": {
+        "n_images": 32,
+        "clip_score": 0.3224,
+        "clip_score_token_prompts": 0.327,
+        "clip_score_control_prompts": 0.3085,
+        "style_similarity": 0.5988,
+        "style_similarity_control": 0.6779,
+        "nn_train_sim_mean": 0.6869,
+        "nn_train_sim_max": 0.8977,
+        "nn_holdout_sim_mean": 0.6283,
+        "diversity": 0.2252,
+        "n_quasi_copies": 0
+      },
+      "1.10": {
+        "n_images": 32,
+        "clip_score": 0.302,
+        "clip_score_token_prompts": 0.3065,
+        "clip_score_control_prompts": 0.2885,
+        "style_similarity": 0.5909,
+        "style_similarity_control": 0.6752,
+        "nn_train_sim_mean": 0.679,
+        "nn_train_sim_max": 0.9001,
+        "nn_holdout_sim_mean": 0.6194,
+        "diversity": 0.2695,
+        "n_quasi_copies": 0
+      }
+    }
+  }
+]

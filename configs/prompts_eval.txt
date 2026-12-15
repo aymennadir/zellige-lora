@@ -1,0 +1,12 @@
+# Prompts d'évaluation — le token déclencheur {TOKEN} est remplacé automatiquement.
+# Groupe A : fidélité au style appris
+a photo of a {TOKEN} tiled wall, geometric star pattern, blue and white
+a close-up of a {TOKEN} mosaic floor, symmetric interlacing pattern
+a {TOKEN} wooden door with carved geometric ornament, daylight
+# Groupe B : respect du texte sur des combinaisons jamais vues (généralisation)
+a {TOKEN} tiled fountain in a sunny courtyard with a palm tree
+a {TOKEN} pattern on a modern coffee mug, product photo, white background
+a {TOKEN} ornament painted on a wooden boat, sea in the background
+# Groupe C : contrôle — sans le token, le modèle doit rester générique (test de fuite du concept)
+a photo of a tiled wall, geometric pattern
+a wooden door with carved ornament, daylight

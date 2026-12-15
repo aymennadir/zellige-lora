@@ -1,0 +1,22 @@
+# Entraînement / inférence LoRA (CUDA 12 sur Colab ou Kaggle)
+torch>=2.3.0
+torchvision>=0.18.0
+diffusers==0.31.0
+transformers==4.46.3
+peft==0.13.2
+accelerate==1.1.1
+safetensors>=0.4.5
+# Données
+datasets>=3.0.0
+pillow>=10.4.0
+imagehash>=4.3.1
+requests>=2.32.0
+pandas>=2.2.0
+pyyaml>=6.0.2
+# Évaluation
+open-clip-torch>=2.26.1
+scikit-learn>=1.5.0
+matplotlib>=3.9.0
+tqdm>=4.66.0
+# Démo
+gradio>=4.44.0
