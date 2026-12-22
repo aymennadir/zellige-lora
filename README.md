@@ -199,7 +199,7 @@ choix des hyperparamètres.
 
 ## Équipe
 
-Projet de groupe (EMSI, 5IASD) : [Mohamed Lemine Ould Cheikh El Moustaphe](https://github.com/MohamedLemine1x), [Aymen Nadir](https://github.com/aymennadir) et [Sami Zriba](https://github.com/samizriba).
+Projet de groupe (EMSI, 5IASD) : [Mohamed Lemine Ould Cheikh El Moustaphe](https://github.com/MohamedLemine1x) et [Aymen Nadir](https://github.com/aymennadir).
 Dépôt d'origine : [MohamedLemine1x/lora-zellige-textuel](https://github.com/MohamedLemine1x/lora-zellige-textuel).
 
 ## Règles de travail
