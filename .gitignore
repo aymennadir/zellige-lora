@@ -50,3 +50,7 @@ Projet_etudiant_IA_generative_visuelle.pdf
 !data/raw/credits.csv
 # Les légendes sont un travail manuel, pas une donnée dérivée : elles se versionnent.
 !data/processed/captions.csv
+
+# Rapport et presentation de soutenance (non publies)
+report/
+presentation/

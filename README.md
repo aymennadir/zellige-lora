@@ -120,7 +120,6 @@ requise (Colab ou Kaggle en mode interactif) : un noyau en traitement par lots s
 | `demo/` | `app.py` (Gradio) et la vidéo de démonstration |
 | `models/` | l'adaptateur retenu, rang 8 / 1000 pas, 6 Mo — le livrable |
 | `kaggle/` | `run_kernel.ipynb` et métadonnées du noyau, pour l'exécution headless |
-| `report/` | `PLAN.md` puis le rapport final |
 | `docs/` | `MODEL_CARD.md`, `ETHIQUE.md`, `LICENSE_NOTES.md` |
 
 Toute la configuration passe par `configs/base.yaml`. Chaque script accepte des
