@@ -1,19 +1,19 @@
-# Adaptateur retenu — rang 8, 1000 pas
+# Selected adapter — rank 8, 1000 steps
 
-Seul adaptateur versionné du projet (6,1 Mo) : c'est le livrable, et sa petite taille
-est précisément l'argument de LoRA. Les autres runs de la grille restent dans les
-sorties Kaggle, non versionnés.
+The only versioned adapter in the project (6.1 MB): this is the deliverable, and its small
+size is precisely the point of LoRA. The other runs of the grid remain in the Kaggle
+outputs, not versioned.
 
 | | |
 |---|---|
-| Modèle de base | `stable-diffusion-v1-5/stable-diffusion-v1-5` |
-| Rang / alpha | 8 / 8 |
-| Pas | 1000 |
-| Token déclencheur | `zlg style` |
-| Intensité conseillée | **0,8** |
-| Entraînement | 38,1 min sur Tesla T4, pic de VRAM 4,16 Go |
+| Base model | `stable-diffusion-v1-5/stable-diffusion-v1-5` |
+| Rank / alpha | 8 / 8 |
+| Steps | 1000 |
+| Trigger token | `zlg style` |
+| Recommended scale | **0.8** |
+| Training | 38.1 min on a Tesla T4, peak VRAM 4.16 GB |
 
-Usage :
+Usage:
 
 ```python
 from diffusers import StableDiffusionPipeline
@@ -26,5 +26,5 @@ image = pipe("a photo of a zlg style tiled wall, geometric star pattern, blue an
              cross_attention_kwargs={"scale": 0.8}).images[0]
 ```
 
-Licence : l'adaptateur hérite des restrictions d'usage **CreativeML Open RAIL-M** du
-modèle de base. Voir `docs/MODEL_CARD.md` et `docs/LICENSE_NOTES.md`.
+License: the adapter inherits the **CreativeML Open RAIL-M** usage restrictions of the base
+model. See `docs/MODEL_CARD.md` and `docs/LICENSE_NOTES.md`.

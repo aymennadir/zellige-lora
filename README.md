@@ -1,15 +1,15 @@
 # Zellige-LoRA
 
-**Adapter un modèle texte-image à l'ornement marocain**  
-*Projet 5 — IA génératives visuelle*
+**Adapting a text-to-image model to Moroccan ornament**  
+*Project 5 — Visual generative AI*
 
-Spécialisation de Stable Diffusion 1.5 sur un domaine visuel unique (zellige et portes
-traditionnelles marocaines) à partir de 20 à 50 images sous licence libre, sans
-réentraîner le modèle. Tient dans 12 Go de VRAM sur Colab ou Kaggle.
+Specializing Stable Diffusion 1.5 on a single visual domain (zellige and traditional
+Moroccan doors) from 20 to 50 freely licensed images, without retraining the model.
+Fits in 12 GB of VRAM on Colab or Kaggle.
 
-> Sujet : *Projets d'IA génératives visuelle*, projet 5. Livrables attendus : ce dépôt,
-> un modèle exécutable sur Colab/Kaggle, une évaluation chiffrée, une démo interactive,
-> un rapport de 6 à 8 pages et une soutenance de 10 minutes.
+> Assignment: *Visual generative AI projects*, project 5. Expected deliverables: this
+> repository, a model that runs on Colab/Kaggle, a quantitative evaluation, an interactive
+> demo, a 6 to 8 page report and a 10-minute oral defense.
 
 ## Installation
 
@@ -18,192 +18,192 @@ python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-L'entraînement exige un GPU : sur CPU ou Apple Silicon, le code fonctionne mais en fp32,
-hors de toute échelle de temps utile.
+Training requires a GPU: on CPU or Apple Silicon, the code runs but in fp32, far too
+slowly to be practical.
 
-## Entraîner sur Google Colab
+## Training on Google Colab
 
-`notebooks/00_colab.ipynb` fait tout le chemin, du dépôt vide au modèle évalué. En résumé :
+`notebooks/00_colab.ipynb` covers the whole path, from an empty repository to an evaluated
+model. In short:
 
-1. **`Exécution` → `Modifier le type d'exécution` → `GPU`** (T4, 15 Go ; l'entraînement en
-   consomme 6 à 8, le sujet en autorise 12).
-2. Monter Google Drive et y renvoyer `runs/`, `data/raw/` et `data/processed/` par liens
-   symboliques : Colab coupe la session et tout ce qui est hors Drive est perdu.
-3. `git clone` du dépôt, puis `pip install -r requirements-colab.txt` — ce fichier **omet
-   volontairement `torch`, `torchvision` et `matplotlib`**, déjà présents sur Colab et liés
-   à son pilote CUDA. Installer `requirements.txt` sur Colab casse l'environnement.
-4. Un essai à 200 pas (`--name essai_rapide --set train.max_steps=200`) avant d'engager
-   une heure de GPU sur un run complet.
-5. Checkpoints tous les 250 pas : `--resume runs/<nom>/checkpoint-750` reprend les poids
-   après une coupure (ni optimiseur ni compteur de pas : donner les pas restants dans
-   `--set train.max_steps=...`).
-6. `demo/app.py --share` donne un lien public valable 72 h pour la soutenance.
+1. **`Runtime` → `Change runtime type` → `GPU`** (T4, 15 GB; training uses 6 to 8 GB of it,
+   and the assignment allows 12).
+2. Mount Google Drive and redirect `runs/`, `data/raw/` and `data/processed/` to it with
+   symbolic links: Colab ends sessions, and everything outside Drive is lost.
+3. `git clone` the repository, then `pip install -r requirements-colab.txt` — this file
+   **deliberately omits `torch`, `torchvision` and `matplotlib`**, which are already
+   installed on Colab and tied to its CUDA driver. Installing `requirements.txt` on Colab
+   breaks the environment.
+4. A 200-step trial (`--name essai_rapide --set train.max_steps=200`) before committing an
+   hour of GPU time to a full run.
+5. Checkpoints every 250 steps: `--resume runs/<name>/checkpoint-750` reloads the weights
+   after an interruption (neither the optimizer nor the step counter: give the remaining
+   steps in `--set train.max_steps=...`).
+6. `demo/app.py --share` provides a public link valid for 72 hours for the defense.
 
-Ordres de grandeur sur T4 : ~30 à 45 min pour 1000 pas, soit 2 à 3 h pour les 4 runs de
-`--mode minimal`. Les durées réelles sont mesurées dans `runs/<nom>/train_log.json`.
+Orders of magnitude on a T4: ~30 to 45 min for 1000 steps, so 2 to 3 hours for the 4 runs of
+`--mode minimal`. Actual durations are recorded in `runs/<name>/train_log.json`.
 
-## Entraîner sur Kaggle (en ligne de commande)
+## Training on Kaggle (from the command line)
 
-Contrairement à Colab, Kaggle expose une API : le notebook tourne sans onglet ouvert, et
-toute la chaîne se pilote depuis le terminal. Utile pour enchaîner la grille rang × étapes.
+Unlike Colab, Kaggle exposes an API: the notebook runs without an open tab, and the whole
+workflow is controlled from the terminal. Useful for running the rank × steps grid.
 
 ```bash
-# Identifiants : kaggle.com -> Settings -> API -> Create New Token
+# Credentials: kaggle.com -> Settings -> API -> Create New Token
 mkdir -p ~/.kaggle && mv ~/Downloads/kaggle.json ~/.kaggle/ && chmod 600 ~/.kaggle/kaggle.json
 
-python src/kaggle_run.py init --username <pseudo>   # métadonnées du noyau et du jeu de données
-python src/kaggle_run.py push-code                  # code + images -> jeu de données privé
-python src/kaggle_run.py push                       # lance le notebook sur GPU
-python src/kaggle_run.py status                     # état de l'exécution
-python src/kaggle_run.py fetch                      # rapatrie runs/ et results/
+python src/kaggle_run.py init --username <username>  # kernel and dataset metadata
+python src/kaggle_run.py push-code                  # code + images -> private dataset
+python src/kaggle_run.py push                       # starts the notebook on a GPU
+python src/kaggle_run.py status                     # run status
+python src/kaggle_run.py fetch                      # brings back runs/ and results/
 ```
 
-`kaggle/run_kernel.ipynb` est le notebook exécuté là-bas : il déballe l'archive, installe
-`requirements-colab.txt`, prépare les images, entraîne, génère, évalue. Il démarre sur un
-essai à 200 pas (`QUICK = True`) ; passer `QUICK = False` et `SWEEP = True` pour la grille.
+`kaggle/run_kernel.ipynb` is the notebook that runs there: it unpacks the archive, installs
+`requirements-colab.txt`, prepares the images, trains, generates and evaluates. It starts
+with a 200-step trial (`QUICK = True`); set `QUICK = False` and `SWEEP = True` for the grid.
 
-Aucun identifiant n'est écrit dans le dépôt (`kaggle.json` est dans `.gitignore`).
+No credentials are written to the repository (`kaggle.json` is in `.gitignore`).
 
-## Chaîne complète en cinq commandes
+## Full workflow in five commands
 
 ```bash
-# 1. Collecter des images libres, avec licences tracées dans data/raw/credits.csv
-python data/download_commons.py --find-categories zellige      # repérer les bonnes catégories
-python data/download_commons.py --category "Zellij" --limit 30 # descend dans les sous-catégories
+# 1. Collect freely licensed images, with licenses tracked in data/raw/credits.csv
+python data/download_commons.py --find-categories zellige      # find the right categories
+python data/download_commons.py --category "Zellij" --limit 30 # goes down into subcategories
 
-# 2. Écarter le hors-sujet (déplacement, pas suppression), puis préparer
-mv data/raw/<image_hors_sujet>.jpg data/raw_rejected/
+# 2. Set aside off-topic images (moved, not deleted), then prepare
+mv data/raw/<off_topic_image>.jpg data/raw_rejected/
 python src/prepare_dataset.py
 
-# 2b. Légendes variées : depuis les titres Commons (sans GPU) ou par BLIP
-python src/captions_from_titles.py       # puis relire data/processed/captions.csv
-python src/prepare_dataset.py            # régénère metadata.jsonl à partir du CSV
+# 2b. Varied captions: from Commons titles (no GPU) or with BLIP
+python src/captions_from_titles.py       # then review data/processed/captions.csv
+python src/prepare_dataset.py            # regenerates metadata.jsonl from the CSV
 
-# 3. Entraîner la LoRA
+# 3. Train the LoRA
 python src/train_lora.py --set train.rank=8 train.max_steps=1000
 
-# 4. Générer avec et sans LoRA, à graines fixées
+# 4. Generate with and without LoRA, with fixed seeds
 python src/generate.py --lora runs/lora-zellige_r8_s1000_lr0.0001 --baseline --scales 0.0 0.5 0.8 1.1
 
-# 5. Mesurer respect du texte, coût, surapprentissage
+# 5. Measure prompt adherence, cost and overfitting
 python src/evaluate.py --results results/lora-zellige_r8_s1000_lr0.0001
 ```
 
-Grille d'expériences rang × étapes, enchaînant entraînement, génération et évaluation :
+Rank × steps experiment grid, chaining training, generation and evaluation:
 
 ```bash
-python src/sweep.py --mode minimal --dry-run   # affiche les commandes
+python src/sweep.py --mode minimal --dry-run   # prints the commands
 python src/sweep.py --mode minimal             # 4 runs
-python src/sweep.py --mode grid                # 12 runs (rang 4/8/16/32 x 500/1000/2000 pas)
+python src/sweep.py --mode grid                # 12 runs (rank 4/8/16/32 x 500/1000/2000 steps)
 ```
 
-Démo — l'adaptateur retenu est versionné, aucun entraînement n'est nécessaire :
+Demo — the selected adapter is versioned, so no training is needed:
 
 ```bash
 python demo/app.py --lora models/zellige-lora-r8-s1000 --share
 ```
 
-Ou en un clic depuis `notebooks/05_demo.ipynb`, qui clone le dépôt, installe les
-dépendances et lance l'interface avec un lien public. Une session **interactive** est
-requise (Colab ou Kaggle en mode interactif) : un noyau en traitement par lots s'arrête
-à la fin du script et le lien Gradio meurt avec lui.
+Or in one click from `notebooks/05_demo.ipynb`, which clones the repository, installs the
+dependencies and starts the interface with a public link. An **interactive** session is
+required (Colab, or Kaggle in interactive mode): a batch kernel stops at the end of the
+script, and the Gradio link dies with it.
 
-## Organisation
+## Organization
 
-| Dossier | Contenu |
+| Folder | Contents |
 |---|---|
 | `notebooks/` | `01_donnees`, `02_baseline`, `03_entrainement_lora`, `04_evaluation`, `05_demo` |
 | `src/` | `prepare_dataset.py`, `captions_from_titles.py`, `caption.py`, `train_lora.py`, `generate.py`, `evaluate.py`, `sweep.py`, `kaggle_run.py`, `common.py` |
-| `configs/` | `base.yaml` (référence), `sweep_rank_steps.yaml` (grille), `prompts_eval.txt` |
-| `data/` | `download_commons.py`, `DATA_CARD.md` — aucune image versionnée |
-| `results/` | grilles d'images, `metrics.json`, `comparison.md`, `comparison.png` |
-| `demo/` | `app.py` (Gradio) et la vidéo de démonstration |
-| `models/` | l'adaptateur retenu, rang 8 / 1000 pas, 6 Mo — le livrable |
-| `kaggle/` | `run_kernel.ipynb` et métadonnées du noyau, pour l'exécution headless |
-| `docs/` | `MODEL_CARD.md`, `ETHIQUE.md`, `LICENSE_NOTES.md` |
+| `configs/` | `base.yaml` (reference), `sweep_rank_steps.yaml` (grid), `prompts_eval.txt` |
+| `data/` | `download_commons.py`, `DATA_CARD.md` — no images are versioned |
+| `results/` | image grids, `metrics.json`, `comparison.md`, `comparison.png` |
+| `demo/` | `app.py` (Gradio) and the demo video |
+| `models/` | the selected adapter, rank 8 / 1000 steps, 6 MB — the deliverable |
+| `kaggle/` | `run_kernel.ipynb` and kernel metadata, for headless execution |
+| `docs/` | `MODEL_CARD.md`, `ETHIQUE.md` (ethics), `LICENSE_NOTES.md` |
 
-Toute la configuration passe par `configs/base.yaml`. Chaque script accepte des
-surcharges en ligne de commande : `--set train.rank=16 train.max_steps=1500`.
+All configuration goes through `configs/base.yaml`. Every script accepts command-line
+overrides: `--set train.rank=16 train.max_steps=1500`.
 
-## Ce que l'évaluation mesure
+## What the evaluation measures
 
-| Mesure | Question |
+| Metric | Question |
 |---|---|
-| `clip_score` | l'image respecte-t-elle le prompt ? |
-| `style_similarity` | le style du jeu d'entraînement est-il attrapé ? |
-| `nn_train_sim` | l'image est-elle une quasi-copie d'une image d'entraînement (≥ 0,95) ? |
-| `nn_holdout_sim` | l'écart avec la mesure précédente trahit-il de la mémorisation ? |
-| `diversity` | les quatre graines donnent-elles encore des images différentes ? |
-| coût | minutes GPU, s/pas, pic de VRAM, paramètres entraînables |
+| `clip_score` | does the image follow the prompt? |
+| `style_similarity` | has the style of the training set been captured? |
+| `nn_train_sim` | is the image a near-copy of a training image (≥ 0.95)? |
+| `nn_holdout_sim` | does the gap with the previous metric reveal memorization? |
+| `diversity` | do the four seeds still produce different images? |
+| cost | GPU minutes, s/step, peak VRAM, trainable parameters |
 
-Les prompts d'évaluation (`configs/prompts_eval.txt`) sont répartis en trois groupes :
-fidélité au style, généralisation à des contextes jamais vus, et **contrôle sans le
-token déclencheur** — ce dernier vérifie que la LoRA ne contamine pas les prompts
-génériques.
+The evaluation prompts (`configs/prompts_eval.txt`) are divided into three groups: style
+fidelity, generalization to contexts never seen before, and **control without the trigger
+token** — the last group checks that the LoRA does not contaminate generic prompts.
 
-## Résultats principaux
+## Main results
 
-Grille mesurée sur Tesla T4 (Kaggle), 39 images, légendes relues à la main.
-Tableau complet : [`results/grille/comparison.md`](results/grille/comparison.md),
-figure : [`results/grille/comparison.png`](results/grille/comparison.png).
+Grid measured on a Tesla T4 (Kaggle), 39 images, captions reviewed by hand.
+Full table: [`results/grille/comparison.md`](results/grille/comparison.md),
+figure: [`results/grille/comparison.png`](results/grille/comparison.png).
 
-### Configuration retenue : **rang 8, 1000 pas, intensité 0,8**
+### Selected configuration: **rank 8, 1000 steps, scale 0.8**
 
-| | rang 4 | **rang 8** | rang 16 | rang 8 / 2000 pas |
+| | rank 4 | **rank 8** | rank 16 | rank 8 / 2000 steps |
 |---|---|---|---|---|
-| Paramètres entraînés | 797 184 | **1 594 368** | 3 188 736 | 1 594 368 |
-| Capture du style @0,8 | 0,558 | **0,589** | 0,589 | 0,599 |
-| Respect du prompt @0,8 | 0,323 | **0,328** | 0,336 | 0,327 |
-| Plus proche voisin (max) @0,8 | 0,846 | **0,859** | 0,881 | 0,898 |
-| Durée | 38,1 min | **38,1 min** | 38,2 min | 75,6 min |
-| Pic de VRAM | 4,15 Go | **4,16 Go** | 4,19 Go | 4,16 Go |
+| Trained parameters | 797,184 | **1,594,368** | 3,188,736 | 1,594,368 |
+| Style capture @0.8 | 0.558 | **0.589** | 0.589 | 0.599 |
+| Prompt adherence @0.8 | 0.323 | **0.328** | 0.336 | 0.327 |
+| Nearest neighbor (max) @0.8 | 0.846 | **0.859** | 0.881 | 0.898 |
+| Duration | 38.1 min | **38.1 min** | 38.2 min | 75.6 min |
+| Peak VRAM | 4.15 GB | **4.16 GB** | 4.19 GB | 4.16 GB |
 
-Modèle de base (intensité 0) : style 0,517 — respect du prompt 0,330.
+Base model (scale 0): style 0.517 — prompt adherence 0.330.
 
-### Ce que la grille montre
+### What the grid shows
 
-**Le rang ne coûte presque rien.** 38,1 min et ~4,16 Go pour le rang 4 comme pour le
-rang 16 : le coût est porté par le **nombre de pas**, pas par la taille de l'adaptateur.
-Choisir un petit rang pour économiser du GPU n'a donc aucun sens ici.
+**Rank costs almost nothing.** 38.1 min and ~4.16 GB for rank 4 as well as rank 16: the
+cost comes from the **number of steps**, not from the size of the adapter. Choosing a small
+rank to save GPU time therefore makes no sense here.
 
-**Le rang 8 est le point d'équilibre.** Passer de 4 à 8 fait gagner 0,031 de capture du
-style ; passer de 8 à 16 n'apporte plus rien (0,589 dans les deux cas) mais fait monter
-la similarité au plus proche voisin de 0,859 à 0,881 — plus de mémorisation pour aucun
-gain de style.
+**Rank 8 is the balance point.** Going from 4 to 8 gains 0.031 in style capture; going from
+8 to 16 adds nothing (0.589 in both cases) but raises the nearest-neighbor similarity from
+0.859 to 0.881 — more memorization for no style gain.
 
-**Doubler les pas ne paie pas.** 2000 pas coûtent deux fois plus (75,6 min) pour
-+0,010 de style à 0,8. Et à intensité 1,1 le run 2000 pas **se dégrade** : respect du
-prompt à 0,306, le plus mauvais de la grille, et capture du style qui redescend de
-0,599 à 0,591. C'est le signe du surapprentissage.
+**Doubling the steps does not pay off.** 2000 steps cost twice as much (75.6 min) for
++0.010 in style at 0.8. And at scale 1.1, the 2000-step run **degrades**: prompt adherence
+at 0.306, the worst in the grid, and style capture falling back from 0.599 to 0.591. This
+is a sign of overfitting.
 
-**Aucune quasi-copie** dans les 512 images générées : la similarité au plus proche
-voisin plafonne à 0,900, sous le seuil de 0,95. La tendance reste visible — elle monte
-avec le rang et les pas — mais le modèle apprend un style, pas des images.
+**No near-copies** among the 512 generated images: nearest-neighbor similarity peaks at
+0.900, below the 0.95 threshold. The trend is still visible — it rises with rank and steps —
+but the model learns a style, not images.
 
-**Le style se paie en diversité.** Elle passe de 0,266 (modèle de base) à ~0,22 dès que
-la LoRA s'applique, dans toutes les configurations.
+**Style comes at the cost of diversity.** It drops from 0.266 (base model) to ~0.22 as soon
+as the LoRA is applied, in every configuration.
 
-### Effet de la qualité des données
+### Effect of data quality
 
-À rang et pas identiques (8 / 1000), le tri des images et la relecture des légendes
-renversent le résultat :
+With the same rank and steps (8 / 1000), sorting the images and reviewing the captions
+reverses the result:
 
-| | Capture du style selon l'intensité |
+| | Style capture as the scale increases |
 |---|---|
-| 19 images non triées, légendes identiques (200 pas) | 0,533 → 0,505 — **décroissante** |
-| 39 images triées, 39 légendes distinctes (1000 pas) | 0,517 → 0,616 — **croissante** |
+| 19 unsorted images, identical captions (200 steps) | 0.533 → 0.505 — **decreasing** |
+| 39 sorted images, 39 distinct captions (1000 steps) | 0.517 → 0.616 — **increasing** |
 
-C'est le résultat le plus net du projet : le travail sur les données pèse plus que le
-choix des hyperparamètres.
+This is the clearest result of the project: work on the data matters more than the choice
+of hyperparameters.
 
-## Équipe
+## Team
 
-Projet de groupe (EMSI, 5IASD) : [Mohamed Lemine Ould Cheikh El Moustaphe](https://github.com/MohamedLemine1x) et [Aymen Nadir](https://github.com/aymennadir).
-Dépôt d'origine : [MohamedLemine1x/lora-zellige-textuel](https://github.com/MohamedLemine1x/lora-zellige-textuel).
+Group project (EMSI, 5IASD): [Mohamed Lemine Ould Cheikh El Moustaphe](https://github.com/MohamedLemine1x) and [Aymen Nadir](https://github.com/aymennadir).
+Original repository: [MohamedLemine1x/lora-zellige-textuel](https://github.com/MohamedLemine1x/lora-zellige-textuel).
 
-## Règles de travail
+## Working rules
 
-- Pas de données ni de poids dans Git (`.gitignore` est prévu pour).
-- Commits réguliers et explicites ; répartition des tâches par issues.
-- Un seul concept dans le jeu d'images, aucun nom d'artiste vivant, licence vérifiée
-  pour chaque image (`docs/ETHIQUE.md`).
+- No data or weights in Git (`.gitignore` takes care of it).
+- Regular, explicit commits; tasks assigned through issues.
+- A single concept in the image set, no names of living artists, license checked for
+  every image (`docs/ETHIQUE.md`).

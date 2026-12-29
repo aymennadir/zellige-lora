@@ -1,66 +1,64 @@
-# Fiche du modèle — Zellige-LoRA
+# Model card — Zellige-LoRA
 
 ## Description
-Adaptateur LoRA entraîné sur Stable Diffusion 1.5, spécialisé sur un domaine visuel
-unique (zellige et portes traditionnelles marocaines). Le modèle de base n'est pas
-modifié : seules les matrices LoRA des couches d'attention de l'UNet sont entraînées,
-soit environ 0,3 % des paramètres.
+LoRA adapter trained on Stable Diffusion 1.5, specialized on a single visual domain
+(zellige and traditional Moroccan doors). The base model is not modified: only the LoRA
+matrices of the UNet's attention layers are trained, about 0.3% of the parameters.
 
-| Élément | Valeur |
+| Item | Value |
 |---|---|
-| Modèle de base | `stable-diffusion-v1-5/stable-diffusion-v1-5` |
-| Méthode | LoRA (peft) sur `to_q`, `to_k`, `to_v`, `to_out.0` |
-| Rang retenu | **8** (alpha 8) |
-| Étapes | **1000** (batch 1 × accumulation 4) |
-| Résolution | 512 × 512 |
-| Jeu d'entraînement | 39 images libres de droits, dont 31 en entraînement et 8 réservées (voir `data/DATA_CARD.md`) |
-| Matériel | Kaggle, Tesla T4 15 Go — 4,16 Go réellement utilisés sur les 12 autorisés |
-| Coût | 38,1 min sur Tesla T4, pic de VRAM 4,16 Go, 2,29 s/pas |
+| Base model | `stable-diffusion-v1-5/stable-diffusion-v1-5` |
+| Method | LoRA (peft) on `to_q`, `to_k`, `to_v`, `to_out.0` |
+| Selected rank | **8** (alpha 8) |
+| Steps | **1000** (batch 1 × accumulation 4) |
+| Resolution | 512 × 512 |
+| Training set | 39 freely licensed images, 31 for training and 8 held out (see `data/DATA_CARD.md`) |
+| Hardware | Kaggle, Tesla T4 15 GB — 4.16 GB actually used out of the 12 allowed |
+| Cost | 38.1 min on a Tesla T4, peak VRAM 4.16 GB, 2.29 s/step |
 
-## Usage prévu
-Génération d'images stylisées pour un travail pédagogique : illustration, prototypage
-d'ornements, étude de l'adaptation à faible coût d'un modèle de diffusion.
+## Intended use
+Generating stylized images for educational work: illustration, ornament prototyping, study
+of low-cost adaptation of a diffusion model.
 
-## Usages exclus
-- Attribution des images produites à un artiste ou artisan identifiable.
-- Présentation des générations comme des photographies de pièces réelles ou historiques.
-- Toute application où une erreur visuelle aurait une conséquence matérielle
-  (restauration réelle, documentation patrimoniale, expertise).
+## Excluded uses
+- Attributing the generated images to an identifiable artist or artisan.
+- Presenting the generated images as photographs of real or historical pieces.
+- Any application where a visual error would have material consequences (actual restoration,
+  heritage documentation, expert appraisal).
 
-## Déclenchement
-Le style s'active avec le token `zlg style` dans le prompt. L'intensité se règle au
-moment de l'inférence (`cross_attention_kwargs={"scale": s}`) : _s_ ≈ 0,6 à 0,9 en
-pratique, 0,0 restituant le modèle de base.
+## Triggering
+The style is activated with the `zlg style` token in the prompt. The scale is set at
+inference time (`cross_attention_kwargs={"scale": s}`): _s_ ≈ 0.6 to 0.9 in practice, with
+0.0 giving back the base model.
 
-## Évaluation
-Voir `results/grille/comparison.md` et `results/grille/comparison.png`.
+## Evaluation
+See `results/grille/comparison.md` and `results/grille/comparison.png`.
 
-À l'intensité 0,8 : capture du style 0,589 contre 0,517 pour le modèle de base, respect
-du prompt 0,328 contre 0,330 — le style est gagné sans perdre le texte. Le rang 16
-n'améliore pas le style (0,589) mais augmente la mémorisation (0,881 contre 0,859).
-2000 pas coûtent le double pour +0,010 de style, et se dégradent à forte intensité. Mesures : score CLIP image/prompt (respect du texte),
-similarité au centroïde du jeu d'entraînement (capture du style), similarité au plus
-proche voisin d'entraînement (mémorisation), diversité intra-prompt, coût GPU.
+At scale 0.8: style capture 0.589 versus 0.517 for the base model, prompt adherence 0.328
+versus 0.330 — the style is gained without losing the text. Rank 16 does not improve style
+(0.589) but increases memorization (0.881 versus 0.859). 2000 steps cost twice as much for
++0.010 in style, and degrade at a high scale. Metrics: image/prompt CLIP score (prompt
+adherence), similarity to the centroid of the training set (style capture), similarity to
+the nearest training neighbor (memorization), intra-prompt diversity, GPU cost.
 
-## Limites
-- Un seul concept : les prompts éloignés du domaine perdent le bénéfice de la LoRA.
-- La diversité baisse dès que la LoRA s'applique : 0,266 pour le modèle de base,
-  ~0,22 à l'intensité conseillée, dans toutes les configurations testées.
-- Les prompts sans token déclencheur se dégradent légèrement (0,326 → 0,312) : le
-  concept déborde un peu sur les prompts génériques.
-- Corpus déséquilibré : 11 des 39 images viennent de la médersa Al-Attarine de Fès.
-- Au-delà d'une certaine intensité ou d'un trop grand nombre d'étapes, le style
-  écrase le prompt et la diversité s'effondre.
-- Les biais du jeu de 20 à 50 images sont directement reproduits.
-- Pas d'évaluation humaine à grande échelle ; les scores CLIP ne mesurent pas la
-  qualité esthétique.
+## Limitations
+- A single concept: prompts far from the domain lose the benefit of the LoRA.
+- Diversity drops as soon as the LoRA is applied: 0.266 for the base model, ~0.22 at the
+  recommended scale, in every configuration tested.
+- Prompts without the trigger token degrade slightly (0.326 → 0.312): the concept leaks a
+  little into generic prompts.
+- Unbalanced corpus: 11 of the 39 images come from the Al-Attarine madrasa in Fez.
+- Beyond a certain scale, or with too many steps, the style overwhelms the prompt and
+  diversity collapses.
+- The biases of the 20 to 50 image dataset are directly reproduced.
+- No large-scale human evaluation; CLIP scores do not measure aesthetic quality.
 
-## Mémorisation
-Chaque image générée est comparée par CLIP à l'ensemble des images d'entraînement.
-Une similarité ≥ 0,95 est signalée comme quasi-copie et comptée dans
-`n_quasi_copies` : un adaptateur présentant des quasi-copies est écarté.
+## Memorization
+Each generated image is compared with all the training images using CLIP. A similarity
+≥ 0.95 is flagged as a near-copy and counted in `n_quasi_copies`: an adapter that produces
+near-copies is rejected.
 
-**Résultat mesuré : aucune quasi-copie sur les 512 images générées par la grille.** Le
-maximum observé est 0,900 (rang 16 et 2000 pas), contre 0,846 pour le rang 4. La
-mémorisation croît donc avec le rang et le nombre de pas sans franchir le seuil — une
-raison de plus de préférer le rang 8 à 1000 pas.
+**Measured result: no near-copies among the 512 images generated by the grid.** The highest
+value observed is 0.900 (rank 16 and 2000 steps), compared with 0.846 for rank 4.
+Memorization therefore grows with rank and number of steps without crossing the threshold —
+one more reason to prefer rank 8 at 1000 steps.

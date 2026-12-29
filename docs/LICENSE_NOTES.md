@@ -1,19 +1,19 @@
-# Licences
+# Licenses
 
-## Code de ce dépôt
-MIT (voir `LICENSE`).
+## Code in this repository
+MIT (see `LICENSE`).
 
-## Modèle de base
-Stable Diffusion 1.5 est distribué sous **CreativeML Open RAIL-M**, qui impose des
-restrictions d'usage (pas de contenu illégal, pas de désinformation, pas d'atteinte aux
-personnes). Ces restrictions se transmettent à l'adaptateur LoRA entraîné ici et à ses
-redistributions. Voir la licence du dépôt du modèle de base.
+## Base model
+Stable Diffusion 1.5 is distributed under **CreativeML Open RAIL-M**, which imposes usage
+restrictions (no illegal content, no disinformation, no harm to individuals). These
+restrictions carry over to the LoRA adapter trained here and to its redistributions. See
+the license in the base model's repository.
 
-## Données
-Images sous CC0 / domaine public / CC BY / CC BY-SA ; attributions dans
-`data/raw/credits.csv`. La présence d'images CC BY-SA entraîne une obligation de
-partage à l'identique pour les dérivés.
+## Data
+Images under CC0 / public domain / CC BY / CC BY-SA; attributions in
+`data/raw/credits.csv`. The presence of CC BY-SA images creates a share-alike obligation
+for derivatives.
 
-## Poids LoRA
-À publier, le cas échéant, avec : fiche du modèle, liste des sources, mention de la
-licence RAIL-M du modèle de base.
+## LoRA weights
+If published, to be released with: the model card, the list of sources, and a mention of
+the base model's RAIL-M license.
